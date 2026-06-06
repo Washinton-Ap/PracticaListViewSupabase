@@ -1,0 +1,4 @@
+<resources>
+    <style name="Base.Theme.PracticaDelSDKSupaBaseListView" parent="Theme.Material3.DayNight.NoActionBar" />
+    <style name="Theme.PracticaDelSDKSupaBaseListView" parent="Base.Theme.PracticaDelSDKSupaBaseListView" />
+</resources>
