@@ -1,6 +1,10 @@
-# 📱 PracticaDelSDKSupaBaseListView
+# 📱 Controles UI: Contenedores con SDK Supabase
 
-Aplicación móvil Android desarrollada en **Kotlin** que consume datos de una API RESTful mediante el **SDK de Supabase**, mostrando un listado de alumnos y materias de la UTEQ en un `ListView` personalizado con imágenes circulares.
+Este proyecto es una práctica de desarrollo Android utilizando el **SDK de Supabase** y diversos **Contenedores UI** para la visualización de datos de alumnos y materias de la UTEQ.
+
+![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
 
 ---
 
@@ -8,22 +12,25 @@ Aplicación móvil Android desarrollada en **Kotlin** que consume datos de una A
 
 | Campo | Detalle |
 |---|---|
-| Universidad | Universidad Técnica Estatal de Quevedo (UTEQ) |
-| Carrera | Ingeniería en Software |
-| Asignatura | Aplicaciones Móviles |
-| Semestre | Sexto – Paralelo B |
-| Docente | Ing. César Zambrano, MG. |
-| Repositorio base | [czambranouteq2026/ContenedoresUI_Supabase](https://github.com/czambranouteq2026/ContenedoresUI_Supabase) |
+| 🏫 Universidad | Universidad Técnica Estatal de Quevedo (UTEQ) |
+| 📚 Asignatura | Aplicaciones Móviles |
+| 📅 Semestre | Sexto – Paralelo B |
+| 👨‍🏫 Docente | Ing. César Zambrano, MG. |
+| 🔗 Repositorio base | [czambranouteq2026/ContenedoresUI_Supabase](https://github.com/czambranouteq2026/ContenedoresUI_Supabase) |
 
 ---
 
-## 📸 Vista de la App
+## 📋 Descripción de la Actividad
 
-La aplicación muestra:
-- **Logo UTEQ** en la cabecera
-- **Spinner de Semestre** — filtra las materias por nivel
-- **Spinner de Materias** — cargado dinámicamente desde Supabase
-- **ListView de Alumnos** — con foto circular, nombre, correo y teléfono
+La actividad principal se centra en la implementación de una interfaz que utiliza contenedores para mostrar una lista de alumnos obtenida desde una base de datos en Supabase.
+
+### Características principales
+
+- **Integración con Supabase SDK:** Uso de `postgrest-kt` para realizar consultas a la base de datos de manera eficiente y asíncrona mediante Kotlin Coroutines.
+- **Spinners encadenados:** Dos `AutoCompleteTextView` con `TextInputLayout` Material3 — el primero filtra por Semestre y el segundo carga las Materias dinámicamente desde Supabase.
+- **Gestión de imágenes con Glide:** Las fotos de los alumnos se cargan dinámicamente desde URLs externas aplicando transformaciones circulares para mejorar la estética.
+- **Diseño de ítems personalizado:** Layout `item_alumno.xml` que organiza la información del alumno (Nombre, Correo y Teléfono) junto con su fotografía e íconos descriptivos.
+- **Uso de ListView/Adapters:** Implementación de un `ArrayAdapter` personalizado (`AlumnoAdapter`) con patrón **ViewHolder** para vincular los datos del modelo `Alumno` con la interfaz gráfica.
 
 ---
 
@@ -52,7 +59,7 @@ CREATE TABLE public.alumnos (
 );
 ```
 
-> ⚠️ Recuerda desactivar RLS en ambas tablas:
+> ⚠️ Ejecutar en el SQL Editor de Supabase para permitir acceso público:
 > ```sql
 > ALTER TABLE public.materias DISABLE ROW LEVEL SECURITY;
 > ALTER TABLE public.alumnos  DISABLE ROW LEVEL SECURITY;
@@ -65,46 +72,42 @@ CREATE TABLE public.alumnos (
 ```
 app/src/main/java/com/example/practicadelsdksupabaselistview/
 ├── Adapters/
-│   └── AlumnoAdapter.kt        # ArrayAdapter personalizado con ViewHolder + Glide
+│   └── AlumnoAdapter.kt          # ArrayAdapter personalizado con ViewHolder + Glide
 ├── Models/
-│   ├── Alumno.kt               # Data class @Serializable → tabla alumnos
-│   └── Materia.kt              # Data class @Serializable → tabla materias
+│   ├── Alumno.kt                 # Data class @Serializable → tabla alumnos
+│   └── Materia.kt                # Data class @Serializable → tabla materias
 ├── Services/
-│   └── SupabaseManager.kt      # Singleton lazy del cliente Supabase
+│   └── SupabaseManager.kt        # Singleton lazy del cliente Supabase
 ├── Utils/
-│   └── SupabaseErrorHandler.kt # Diálogos de error Material3
-├── mainContenedores.kt         # Activity principal (LAUNCHER)
-└── MainActivity.kt             # Activity secundaria de prueba
+│   └── SupabaseErrorHandler.kt   # Diálogos de error Material3
+├── mainContenedores.kt           # Activity principal (LAUNCHER)
+└── MainActivity.kt               # Activity secundaria de prueba
 ```
 
 ---
 
 ## 🛠️ Tecnologías Utilizadas
 
-| Tecnología | Versión | Uso |
-|---|---|---|
-| Kotlin | 2.0.21 | Lenguaje principal |
-| Android SDK | API 35 | Plataforma |
-| Supabase postgrest-kt | 2.6.1 | Consultas a la BD |
-| Ktor Client Android | 2.3.12 | Motor HTTP |
-| Glide | 4.16.0 | Carga de imágenes circulares |
-| Material3 | 1.12.0 | Componentes UI |
-| ConstraintLayout | 2.1.4 | Layouts responsivos |
-| Kotlin Serialization | 1.7.3 | Deserialización JSON |
+- **Kotlin:** Lenguaje de programación principal con Coroutines para operaciones asíncronas.
+- **Supabase (Postgrest-kt):** Backend como servicio para la gestión y consulta de datos.
+- **Glide:** Librería para la carga y gestión de imágenes circulares desde URL.
+- **Ktor:** Cliente HTTP utilizado internamente por el SDK de Supabase.
+- **ConstraintLayout:** Diseño de interfaces responsivas y modernas.
+- **Material3:** Componentes UI como `TextInputLayout`, `AutoCompleteTextView` y diálogos.
+- **XML Layouts:** Diseño de interfaces mediante contenedores como `LinearLayout` y `ListView`.
 
 ---
 
-## ⚙️ Configuración
+## ⚙️ Configuración del Proyecto
 
 ### 1. Clonar el repositorio
 ```bash
-git clone https://github.com/TU_USUARIO/PracticaDelSDKSupaBaseListView.git
-cd PracticaDelSDKSupaBaseListView
+git clone https://github.com/TU_USUARIO/ContenedoresUI_Supabase.git
+cd ContenedoresUI_Supabase
 ```
 
 ### 2. Crear `local.properties`
-En la raíz del proyecto crea el archivo `local.properties` con:
-
+En la raíz del proyecto crea el archivo `local.properties`:
 ```properties
 sdk.dir=C\:\\Users\\TU_USUARIO\\AppData\\Local\\Android\\Sdk
 SUPABASE_URL=https://TU_PROJECT_ID.supabase.co
@@ -113,54 +116,9 @@ SUPABASE_KEY=TU_ANON_KEY
 
 > Las credenciales se obtienen en **Supabase → Settings → API Keys → Legacy anon, service_role API keys**
 
-### 3. Sincronizar Gradle
+### 3. Sincronizar y ejecutar
 ```
-File → Sync Project with Gradle Files
-```
-
-### 4. Ejecutar
-Conecta un dispositivo Android (API 26+) o inicia un emulador con internet y presiona **Run ▶️**
-
----
-
-## 🔑 Obtener Credenciales de Supabase
-
-1. Entra a [supabase.com](https://supabase.com) y abre tu proyecto
-2. Ve a **Settings ⚙️ → API Keys**
-3. Copia la pestaña **"Legacy anon, service_role API keys"**
-4. Usa:
-   - `anon public` → como `SUPABASE_KEY`
-   - `https://[project-id].supabase.co` → como `SUPABASE_URL`
-
----
-
-## 📦 Dependencias principales (`libs.versions.toml`)
-
-```toml
-[versions]
-supabase = "2.6.1"
-ktor     = "2.3.12"
-glide    = "4.16.0"
-
-[libraries]
-postgrest-kt        = { module = "io.github.jan-tennert.supabase:postgrest-kt", version.ref = "supabase" }
-ktor-client-android = { module = "io.ktor:ktor-client-android", version.ref = "ktor" }
-ktor-client-core    = { module = "io.ktor:ktor-client-core",    version.ref = "ktor" }
-glide               = { group  = "com.github.bumptech.glide",   name = "glide", version.ref = "glide" }
-```
-
----
-
-## 📁 Archivos ignorados por Git
-
-El archivo `local.properties` está en `.gitignore` para proteger las credenciales:
-
-```
-local.properties
-*.iml
-.gradle
-/build
-.idea/
+File → Sync Project with Gradle Files → Run ▶️
 ```
 
 ---
@@ -168,11 +126,10 @@ local.properties
 ## 👨‍💻 Autor
 
 **Washington Germán Apunte Pazmiño**
-- Correo: wapuntep@uteq.edu.ec
-- Universidad: UTEQ — Ingeniería en Software, 6to Semestre Paralelo B
+
+- 📧 Correo: wapuntep@uteq.edu.ec
+- 🏫 Universidad: UTEQ — Ingeniería en Software, 6to Semestre Paralelo B
 
 ---
 
-## 📄 Licencia
-
-Proyecto académico — Universidad Técnica Estatal de Quevedo © 2026
+*Práctica de Contenedores UI y SDK de Supabase — UTEQ © 2026*
