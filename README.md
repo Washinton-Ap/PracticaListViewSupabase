@@ -22,6 +22,9 @@ La actividad principal se centra en la implementación de una interfaz que utili
 - **Uso de ListView/Adapters:** Implementación de un `ArrayAdapter` personalizado (`AlumnoAdapter`) con patrón **ViewHolder** para vincular los datos del modelo `Alumno` con la interfaz gráfica.
 
 ---
+<img width="325" height="686" alt="image" src="https://github.com/user-attachments/assets/cbd45279-b2e7-44ab-8e99-74dbd0b16864" />
+
+---
 
 ## 🗄️ Base de Datos en Supabase
 
