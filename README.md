@@ -6,17 +6,6 @@ Este proyecto es una práctica de desarrollo Android utilizando el **SDK de Supa
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
 
----
-
-## 🎓 Información Académica
-
-| Campo | Detalle |
-|---|---|
-| 🏫 Universidad | Universidad Técnica Estatal de Quevedo (UTEQ) |
-| 📚 Asignatura | Aplicaciones Móviles |
-| 📅 Semestre | Sexto – Paralelo B |
-| 👨‍🏫 Docente | Ing. César Zambrano, MG. |
-| 🔗 Repositorio base | [czambranouteq2026/ContenedoresUI_Supabase](https://github.com/czambranouteq2026/ContenedoresUI_Supabase) |
 
 ---
 
@@ -31,6 +20,9 @@ La actividad principal se centra en la implementación de una interfaz que utili
 - **Gestión de imágenes con Glide:** Las fotos de los alumnos se cargan dinámicamente desde URLs externas aplicando transformaciones circulares para mejorar la estética.
 - **Diseño de ítems personalizado:** Layout `item_alumno.xml` que organiza la información del alumno (Nombre, Correo y Teléfono) junto con su fotografía e íconos descriptivos.
 - **Uso de ListView/Adapters:** Implementación de un `ArrayAdapter` personalizado (`AlumnoAdapter`) con patrón **ViewHolder** para vincular los datos del modelo `Alumno` con la interfaz gráfica.
+
+---
+<img width="325" height="686" alt="image" src="https://github.com/user-attachments/assets/cbd45279-b2e7-44ab-8e99-74dbd0b16864" />
 
 ---
 
