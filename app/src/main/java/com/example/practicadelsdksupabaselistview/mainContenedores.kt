@@ -44,14 +44,12 @@ class mainContenedores : AppCompatActivity() {
         lvAlumnos         = findViewById(R.id.lvAlumnos)
         progressBar       = findViewById(R.id.progressBar)
 
-        // Spinner 1: Semestre → cargar materias
         actvListaNiveles.setOnItemClickListener { _, _, position, _ ->
             actvListaMaterias.setText("", false)
             lvAlumnos.adapter = null
             cargarMaterias(position + 1)
         }
 
-        // Spinner 2: Materia → cargar alumnos
         actvListaMaterias.setOnItemClickListener { _, _, _, _ ->
             cargarAlumnos()
         }
